@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Application.Exceptions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
@@ -41,7 +42,11 @@ namespace Shop.Api.Middleware
                     throw;
                 }
 
-                if (ex is ValidationException validationException)
+                if (ex is ConflictException conflictException)
+                {
+                    await WriteConflictProblemAsync(context, conflictException);
+                }
+                else if (ex is ValidationException validationException)
                 {
                     await WriteValidationProblemAsync(context, validationException);
                 }
@@ -70,6 +75,23 @@ namespace Shop.Api.Middleware
             };
 
             context.Response.StatusCode = StatusCodes.Status400BadRequest;
+            context.Response.ContentType = "application/problem+json";
+            await context.Response.WriteAsJsonAsync(problem);
+        }
+
+        private static async Task WriteConflictProblemAsync(
+            HttpContext context,
+            ConflictException ex)
+        {
+            var problem = new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = "Conflict.",
+                Detail = ex.Message,
+                Instance = context.Request.Path
+            };
+
+            context.Response.StatusCode = StatusCodes.Status409Conflict;
             context.Response.ContentType = "application/problem+json";
             await context.Response.WriteAsJsonAsync(problem);
         }

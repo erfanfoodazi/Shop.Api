@@ -29,5 +29,10 @@ namespace Infrastructure.Persistence.Repositories
         {
             return await _context.Categories.ToListAsync(cancellationToken);
         }
+        public async Task<bool> ExistsByNameAsync(string name, CancellationToken cancellationToken)
+        {
+            return await _context.Categories
+                .AnyAsync(c => c.Name == name, cancellationToken);
+        }
     }
 }
