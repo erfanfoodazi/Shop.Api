@@ -2,7 +2,9 @@ using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using MediatR;
 using Infrastructure.Persistence;
+using Infrastructure.Persistence.Repositories;
 using Application.Interfaces;
+using Application.Interfaces.Repositories;
 using Application.Behaviors;
 using Application.Features.Products.Queries.GetProducts;
 using Shop.Api.Middleware;
@@ -17,6 +19,8 @@ builder.Services.AddDbContext<ShopDbContext>(options =>
     ));
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
 builder.Services.AddMediatR(cfg =>
 {
