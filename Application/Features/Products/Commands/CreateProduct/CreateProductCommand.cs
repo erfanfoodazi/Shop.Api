@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Application.Features.Products.DTOs;
 using MediatR;
 
 namespace Application.Features.Products.Commands.CreateProduct
@@ -12,7 +13,7 @@ namespace Application.Features.Products.Commands.CreateProduct
         int Quantity,
         decimal Price,
         int CategoryId
-    ) : IRequest<int>;
+    ) : IRequest<ProductDto>;
 
 
 }

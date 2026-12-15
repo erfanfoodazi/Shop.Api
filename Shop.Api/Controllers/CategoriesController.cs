@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Application.Features.Categories.Commands.CreateCategory;
 using Application.Features.Categories.Queries.GetCategories;
+using Application.Features.Categories.Queries.GetCategoryById;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,17 +22,48 @@ namespace Shop.Api.Controllers
             _logger = logger;
         }
 
-        [HttpGet("GetCategories")]
+        [HttpGet]
         public async Task<IActionResult> GetCategories(CancellationToken cancellationToken = default)
         {
             var query = new GetCategoriesQuery();
             var categories = await _sender.Send(query, cancellationToken);
 
-            _logger.LogInformation($"Retrieved {categories.Count()} Categories");
+            _logger.LogInformation(
+            "Retrieved {Count} Categories",
+            categories.Count());
 
             return Ok(categories);
         }
 
-        
+        [HttpPost]
+        public async Task<IActionResult> CreateCategory([FromBody] CreateCategoryCommand command, CancellationToken cancellationToken = default)
+        {
+            var result = await _sender.Send(command, cancellationToken);
+            _logger.LogInformation($"new Category: \n Id : {result.Id}\n Name : {result.Name}\ncreated");
+            return CreatedAtAction(
+            nameof(GetCategoryById),
+            new { Id = result.Id },
+            result);
+        }
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetCategoryById(
+        int id,
+        CancellationToken cancellationToken)
+        {
+            var query = new GetCategoryByIdQuery(id);
+
+            var category = await _sender.Send(
+                query,
+                cancellationToken
+            );
+
+            _logger.LogInformation(
+                "Category {CategoryId} found: {CategoryName}",
+                category.Id,
+                category.Name
+            );
+
+            return Ok(category);
+        }
     }
 }

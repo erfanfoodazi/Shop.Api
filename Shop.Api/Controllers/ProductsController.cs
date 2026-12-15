@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Application.Features.Products.Queries.GetProducts;
+using Application.Features.Products.Commands.CreateProduct;
 using MediatR;
+
 namespace Shop.Api.Controllers
 {
     [ApiController]
@@ -15,13 +16,14 @@ namespace Shop.Api.Controllers
     {
         private readonly ILogger<ProductsController> _logger;
         private readonly ISender _sender;
+
         public ProductsController(ILogger<ProductsController> logger, ISender sender)
         {
             _logger = logger;
             _sender = sender;
         }
 
-        [HttpGet("GetProducts")]
+        [HttpGet]
         public async Task<IActionResult> GetProducts(int pageNumber = 1, int pageSize = 10, CancellationToken cancellationToken = default)
         {
             var query = new GetProductsQuery(pageNumber, pageSize);
@@ -38,5 +40,11 @@ namespace Shop.Api.Controllers
             return Ok(products);
         }
 
+        [HttpPost]
+        public async Task<IActionResult> CreateProduct([FromBody] CreateProductCommand command, CancellationToken cancellationToken = default)
+        {
+            var result = await _sender.Send(command, cancellationToken);
+            return Created($"/api/products/{result.Id}", result);
+        }
     }
 }
