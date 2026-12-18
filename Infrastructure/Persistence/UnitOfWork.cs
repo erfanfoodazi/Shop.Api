@@ -21,9 +21,9 @@ namespace Infrastructure.Persistence
         public ICategoryRepository Categories =>
             _categories ??= new CategoryRepository(_context);
 
-        public async Task SaveChangesAsync()
+        public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
         {
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(cancellationToken);
         }
 
     }

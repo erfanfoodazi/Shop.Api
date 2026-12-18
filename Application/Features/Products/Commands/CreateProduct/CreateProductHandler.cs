@@ -30,7 +30,7 @@ namespace Application.Features.Products.Commands.CreateProduct
             var product = new Product(request.Name, request.Price, request.Quantity, request.CategoryId);
             product.Deactivate();
             await _unitOfWork.Products.AddAsync(product, cancellationToken);
-            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
             return new ProductDto(product.Id, product.Name, product.Price, product.Quantity, product.CategoryId);
         }
     }

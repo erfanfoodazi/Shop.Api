@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Application.Features.Categories.Commands.CreateCategory;
+using Application.Features.Categories.Commands.DeactivateCategory;
+using Application.Features.Categories.Commands.ActivateCategory;
 using Application.Features.Categories.Queries.GetCategories;
 using Application.Features.Categories.Queries.GetCategoryById;
 using MediatR;
@@ -69,6 +71,32 @@ namespace Shop.Api.Controllers
             );
 
             return Ok(category);
+        }
+
+        [HttpPatch("{id:int}/deactivate")]
+        public async Task<IActionResult> DeactivateCategory(int id, CancellationToken cancellationToken = default)
+        {
+            _logger.LogInformation("Deactivating category {CategoryId}.", id);
+
+            var command = new DeactivateCategoryCommand(id);
+            var result = await _sender.Send(command, cancellationToken);
+
+            _logger.LogInformation("Category {CategoryId} deactivated successfully.", id);
+
+            return Ok(result);
+        }
+
+        [HttpPatch("{id:int}/activate")]
+        public async Task<IActionResult> ActivateCategory(int id, CancellationToken cancellationToken = default)
+        {
+            _logger.LogInformation("Activating category {CategoryId}.", id);
+
+            var command = new ActivateCategoryCommand(id);
+            var result = await _sender.Send(command, cancellationToken);
+
+            _logger.LogInformation("Category {CategoryId} activated successfully.", id);
+
+            return Ok(result);
         }
     }
 }

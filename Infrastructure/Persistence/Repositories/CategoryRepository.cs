@@ -62,17 +62,17 @@ namespace Infrastructure.Persistence.Repositories
         }
 
        
-        public async Task ActivateCategoryAnyc(int categoryId, CancellationToken cancellationToken)
+        public async Task ActivateCategoryAsync(int categoryId, CancellationToken cancellationToken)
         {
-            var category = await _context.Categories.FindAsync(new object[] {categoryId}, cancellationToken);
-            if(category is null)
+            var category = await _context.Categories.FindAsync(new object[] { categoryId }, cancellationToken);
+            if (category is null)
                 throw new KeyNotFoundException($"Category Not Found , Id : {categoryId}");
             category.Activate();
         }
-        public async Task DeactivateCategoryAsyn(int categoryId, CancellationToken cancellationToken)
+        public async Task DeactivateCategoryAsync(int categoryId, CancellationToken cancellationToken)
         {
-            var category = await _context.Categories.FindAsync(new object[] {categoryId}, cancellationToken);
-            if(category is null)
+            var category = await _context.Categories.FindAsync(new object[] { categoryId }, cancellationToken);
+            if (category is null)
                 throw new KeyNotFoundException($"Category Not Found , Id : {categoryId}");
             category.Deactivate();
         }

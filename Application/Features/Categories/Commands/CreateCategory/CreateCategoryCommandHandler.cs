@@ -30,7 +30,7 @@ namespace Application.Features.Categories.Commands.CreateCategory
             var newCategory = new Category(command.Name);
 
             await _unitOfWork.Categories.AddAsync(newCategory, cancellationToken);
-            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
             return new CategoryDto(
                 newCategory.Id,
                 newCategory.Name

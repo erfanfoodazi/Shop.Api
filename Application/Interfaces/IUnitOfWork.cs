@@ -7,6 +7,6 @@ namespace Application.Interfaces
     {
         IProductRepository Products { get; }
         ICategoryRepository Categories { get; }
-        Task SaveChangesAsync();
+        Task SaveChangesAsync(CancellationToken cancellationToken = default);
     }
 }
