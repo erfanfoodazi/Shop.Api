@@ -21,7 +21,12 @@ namespace Application.Features.Categories.Queries.GetCategories
             CancellationToken cancellationToken
         )
         {
-            var categories = await _categoryRepository.GetAllAsync(cancellationToken);
+            var categories = await _categoryRepository.SearchAsync(
+                query.SearchTerm,
+                query.IsActive,
+                query.PageNumber,
+                query.PageSize,
+                cancellationToken);
 
             return categories.Select(p => new CategoryDto(
                 p.Id,

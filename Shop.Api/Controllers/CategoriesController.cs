@@ -23,9 +23,14 @@ namespace Shop.Api.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetCategories(CancellationToken cancellationToken = default)
+        public async Task<IActionResult> GetCategories([FromBody] GetCategoriesQuery categoriesQuery,
+            CancellationToken cancellationToken = default)
         {
-            var query = new GetCategoriesQuery();
+            var query = new GetCategoriesQuery(
+                categoriesQuery.SearchTerm,
+                categoriesQuery.IsActive,
+                categoriesQuery.PageNumber,
+                categoriesQuery.PageSize);
             var categories = await _sender.Send(query, cancellationToken);
 
             _logger.LogInformation(

@@ -21,12 +21,12 @@ namespace Application.Features.Products.Queries.GetProducts
             GetProductsQuery request,
             CancellationToken cancellationToken)
         {
-            if (request.PageNumber <= 0 || request.PageSize <= 0)
-            {
-                throw new ArgumentException("Page number and page size must be greater than zero.");
-            }
-
-            var products = await _unitOfWork.Products.GetAllAsync(
+            var products = await _unitOfWork.Products.SearchAsync(
+                request.SearchTerm,
+                request.CategoryId,
+                request.IsActive,
+                request.MinPrice,
+                request.MaxPrice,
                 request.PageNumber,
                 request.PageSize,
                 cancellationToken

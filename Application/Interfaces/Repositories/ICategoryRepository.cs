@@ -12,5 +12,13 @@ namespace Application.Interfaces.Repositories
         public Task<Category?> GetByIdAsync(int categoryId, CancellationToken cancellationToken);
         public Task<IEnumerable<Category>> GetAllAsync(CancellationToken cancellationToken);
         public Task<bool> ExistsByNameAsync(string name, CancellationToken cancellationToken);
+        public Task ActivateCategoryAnyc(int categoryId, CancellationToken cancellationToken);
+        public Task DeactivateCategoryAsyn(int categoryId, CancellationToken cancellationToken);
+        public Task<IEnumerable<Category>> SearchAsync(
+            string? searchTerm = null,
+            bool? isActive = null,
+            int pageNumber = 1,
+            int pageSize = 10,
+            CancellationToken cancellationToken = default);
     }
 }

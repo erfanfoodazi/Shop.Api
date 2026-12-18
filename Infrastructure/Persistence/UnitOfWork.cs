@@ -8,7 +8,7 @@ namespace Infrastructure.Persistence
     {
         private readonly ShopDbContext _context;
         private IProductRepository? _products;
-        private ICategoryRepository _categories;
+        private ICategoryRepository? _categories;
 
         public UnitOfWork(ShopDbContext context)
         {
