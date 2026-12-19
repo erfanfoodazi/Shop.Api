@@ -8,6 +8,8 @@ namespace Domain.Models
 
         public int OrderId { get; private set; }
 
+        public Order? Order { get; private set; }
+
         public int ProductId { get; private set; }
 
         public string ProductName { get; private set; } = string.Empty;
