@@ -13,20 +13,28 @@ namespace Domain.Models
 
         public string Email { get; private set; } = string.Empty;
 
+        public int UserId { get; private set; }
+        public ICollection<Product> Products { get; private set; } = new List<Product>();
+
         public bool IsActive { get; private set; }
 
         private Seller() { }
 
         public Seller(
+            int userId,
             string name,
             string email)
         {
+            if (userId <= 0)
+                throw new ArgumentException("Invalid user ID.");
+
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Seller name cannot be empty.");
 
             if (string.IsNullOrWhiteSpace(email))
                 throw new ArgumentException("Seller email cannot be empty.");
 
+            UserId = userId;
             Name = name.Trim();
             Email = email.Trim();
             IsActive = true;
@@ -59,4 +67,4 @@ namespace Domain.Models
         }
     }
 }
-
+

@@ -15,6 +15,9 @@ namespace Application.Features.Products.Commands.IncreaseStockProduct
 
             RuleFor(x => x.quantity)
                 .GreaterThan(0).WithMessage("Quantity must be greater than zero.");
+
+            RuleFor(x => x.sellerId)
+                .GreaterThan(0).WithMessage("Seller Id must be greater than zero.");
         }
     }
 }

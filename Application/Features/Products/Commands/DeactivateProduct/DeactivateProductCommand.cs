@@ -7,6 +7,6 @@ using MediatR;
 
 namespace Application.Features.Products.Commands.DeactivateProduct
 {
-    public record DeactivateProductCommand(int productId) : IRequest<ProductDto>;
+    public record DeactivateProductCommand(int productId, int sellerId) : IRequest<ProductDto>;
 }
 

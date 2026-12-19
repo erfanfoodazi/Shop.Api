@@ -11,6 +11,7 @@ namespace Application.Features.Products.Commands.UpdateProduct
         int productId,
         string Name,
         decimal Price,
-        int CategoryId
+        int CategoryId,
+        int SellerId
     ) : IRequest<ProductDto>;
 }

@@ -20,6 +20,8 @@ namespace Domain.Models
         public Category Category { get; private set; } = null!;
 
         public bool IsActive { get; private set; }
+        public int SellerId { get; private set; }
+        public Seller? Seller {get; private set; }  
 
         public bool IsAvailableForSale =>
             IsActive && Quantity > 0;
@@ -30,7 +32,8 @@ namespace Domain.Models
             string name,
             decimal price,
             int quantity,
-            int categoryId)
+            int categoryId,
+            int sellerId)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Product name cannot be empty.");
@@ -44,11 +47,15 @@ namespace Domain.Models
             if (categoryId <= 0)
                 throw new ArgumentException("Invalid category ID.");
 
+            if (sellerId <= 0)
+                throw new ArgumentException("Invalid seller ID.");
+
             Name = name.Trim();
             Price = price;
             Quantity = quantity;
             CategoryId = categoryId;
             IsActive = true;
+            SellerId = sellerId;
         }
 
         public void ChangePrice(decimal price)

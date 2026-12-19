@@ -27,11 +27,22 @@ namespace Application.Features.Products.Commands.CreateProduct
                 throw new KeyNotFoundException($"Category with Id : {request.CategoryId} not found");
             }
                 
-            var product = new Product(request.Name, request.Price, request.Quantity, request.CategoryId);
+            var product = new Product(
+                request.Name,
+                request.Price,
+                request.Quantity,
+                request.CategoryId,
+                request.SellerId);
             product.Deactivate();
             await _unitOfWork.Products.AddAsync(product, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            return new ProductDto(product.Id, product.Name, product.Price, product.Quantity, product.CategoryId);
+            return new ProductDto(
+                product.Id,
+                product.Name,
+                product.Price,
+                product.Quantity,
+                product.CategoryId,
+                product.SellerId);
         }
     }
 }

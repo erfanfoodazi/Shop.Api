@@ -12,7 +12,8 @@ namespace Application.Features.Products.Commands.CreateProduct
         string Name,
         int Quantity,
         decimal Price,
-        int CategoryId
+        int CategoryId,
+        int SellerId
     ) : IRequest<ProductDto>;
 
 

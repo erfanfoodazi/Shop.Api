@@ -37,7 +37,8 @@ namespace Application.Features.Products.Queries.GetProducts
                 p.Name,
                 p.Price,
                 p.Quantity,
-                p.CategoryId
+                p.CategoryId,
+                p.SellerId
             ));
         }
     }

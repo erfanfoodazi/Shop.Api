@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Application.Exceptions;
 using Application.Features.Products.DTOs;
 using Application.Interfaces;
 using MediatR;
@@ -26,12 +27,18 @@ namespace Application.Features.Products.Commands.DecreaseStockProduct
                 throw new KeyNotFoundException($"Product with Id: {command.productId} not found.");
             }
 
+            if (product.SellerId != command.sellerId)
+            {
+                throw new ForbiddenException("You are not the owner of this product.");
+            }
+
             return new ProductDto(
                 product.Id,
                 product.Name,
                 product.Price,
                 product.Quantity,
-                product.CategoryId
+                product.CategoryId,
+                product.SellerId
             );
         }
     }

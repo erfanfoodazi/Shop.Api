@@ -22,7 +22,7 @@ namespace Application.Features.Products.Queries.GetProductById
             {
                 throw new KeyNotFoundException($"Product with Id :{query.Id} not found");
             }
-            return new ProductDto(product.Id, product.Name, product.Price, product.Quantity, product.CategoryId);
+            return new ProductDto(product.Id, product.Name, product.Price, product.Quantity, product.CategoryId, product.SellerId);
         }
     }
 }

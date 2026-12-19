@@ -72,11 +72,11 @@ namespace Shop.Api.Controllers
         }
 
         [HttpPatch("{id:int}/deactivate")]
-        public async Task<IActionResult> DeactivateProduct(int id, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> DeactivateProduct(int id, [FromQuery] int sellerId, CancellationToken cancellationToken = default)
         {
-            _logger.LogInformation("Deactivating product {ProductId}.", id);
+            _logger.LogInformation("Deactivating product {ProductId} by seller {SellerId}.", id, sellerId);
 
-            var command = new DeactivateProductCommand(id);
+            var command = new DeactivateProductCommand(id, sellerId);
             var result = await _sender.Send(command, cancellationToken);
 
             _logger.LogInformation("Product {ProductId} deactivated successfully.", id);
@@ -85,11 +85,11 @@ namespace Shop.Api.Controllers
         }
 
         [HttpPatch("{id:int}/activate")]
-        public async Task<IActionResult> ActivateProduct(int id, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> ActivateProduct(int id, [FromQuery] int sellerId, CancellationToken cancellationToken = default)
         {
-            _logger.LogInformation("Activating product {ProductId}.", id);
+            _logger.LogInformation("Activating product {ProductId} by seller {SellerId}.", id, sellerId);
 
-            var command = new ActivateProductCommand(id);
+            var command = new ActivateProductCommand(id, sellerId);
             var result = await _sender.Send(command, cancellationToken);
 
             _logger.LogInformation("Product {ProductId} activated successfully.", id);

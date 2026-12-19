@@ -8,6 +8,8 @@ namespace Domain.Models
 
         public int CartId { get; private set; }
 
+        public Cart Cart { get; private set; } = null!;
+
         public int ProductId { get; private set; }
 
         public int Quantity { get; private set; }
@@ -15,12 +17,9 @@ namespace Domain.Models
         private CartItem() { }
 
         public CartItem(
-            int cartId,
             int productId,
             int quantity)
         {
-            if (cartId <= 0)
-                throw new ArgumentException("Invalid cart ID.");
 
             if (productId <= 0)
                 throw new ArgumentException("Invalid product ID.");
@@ -28,7 +27,6 @@ namespace Domain.Models
             if (quantity <= 0)
                 throw new ArgumentException("Quantity must be positive.");
 
-            CartId = cartId;
             ProductId = productId;
             Quantity = quantity;
         }
@@ -64,4 +62,4 @@ namespace Domain.Models
         }
     }
 }
-
+

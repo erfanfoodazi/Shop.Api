@@ -10,6 +10,7 @@ namespace Application.Features.Products.DTOs
         string Name,
         decimal Price,
         int Quantity,
-        int CategoryId
+        int CategoryId,
+        int SellerId
     );
 }

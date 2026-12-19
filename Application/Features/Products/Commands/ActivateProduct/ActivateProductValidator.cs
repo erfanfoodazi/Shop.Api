@@ -12,6 +12,9 @@ namespace Application.Features.Products.Commands.ActivateProduct
         {
             RuleFor(x => x.productId)
                 .GreaterThan(0).WithMessage("Product Id must be greater than zero.");
+
+            RuleFor(x => x.sellerId)
+                .GreaterThan(0).WithMessage("Seller Id must be greater than zero.");
         }
     }
 }

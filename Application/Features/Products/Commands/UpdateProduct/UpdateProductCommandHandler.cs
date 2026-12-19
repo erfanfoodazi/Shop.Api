@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Application.Exceptions;
 using Application.Features.Products.DTOs;
 using Application.Interfaces;
 using MediatR;
@@ -22,6 +23,12 @@ namespace Application.Features.Products.Commands.UpdateProduct
             {
                 throw new KeyNotFoundException($"Product With Id: {command.productId} Not Found ");
             }
+
+            if (product.SellerId != command.SellerId)
+            {
+                throw new ForbiddenException("You are not the owner of this product.");
+            }
+
             var newCategory = await _unitOfWork.Categories.GetByIdAsync(command.CategoryId, cancellationToken);
             if (newCategory is null)
             {
@@ -39,7 +46,8 @@ namespace Application.Features.Products.Commands.UpdateProduct
             product.Name,
             product.Price,
             product.Quantity,
-            product.CategoryId);
+            product.CategoryId,
+            product.SellerId);
 
         }
     }

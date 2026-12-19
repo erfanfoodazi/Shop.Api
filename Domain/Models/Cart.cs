@@ -29,19 +29,24 @@ namespace Domain.Models
             UpdatedAt = DateTime.UtcNow;
         }
 
-        public void AddItem(CartItem item)
+        public void AddItem(int productId, int quantity)
         {
-            if (item == null)
-                throw new ArgumentNullException(nameof(item));
+            if (productId <= 0)
+                throw new ArgumentException("Invalid product ID.");
 
-            var existing = Items.FirstOrDefault(i => i.ProductId == item.ProductId);
+            if (quantity <= 0)
+                throw new ArgumentException("Quantity must be positive.");
+
+            var existing = Items.FirstOrDefault(
+                i => i.ProductId == productId);
+
             if (existing != null)
             {
-                existing.IncreaseQuantity(item.Quantity);
+                existing.IncreaseQuantity(quantity);
             }
             else
             {
-                Items.Add(item);
+                Items.Add(new CartItem(productId, quantity));
             }
 
             UpdatedAt = DateTime.UtcNow;
@@ -56,7 +61,26 @@ namespace Domain.Models
                 UpdatedAt = DateTime.UtcNow;
             }
         }
+        public void DecreaseItemQuantity(int productId, int quantity)
+        {
+            var item = Items.FirstOrDefault(i => i.ProductId == productId);
 
+            if (item is null)
+                throw new KeyNotFoundException("Cart item not found.");
+
+            if (quantity <= 0)
+                throw new ArgumentException("Quantity must be positive.");
+
+            if (quantity > item.Quantity)
+                throw new InvalidOperationException("Insufficient quantity.");
+
+            if (quantity == item.Quantity)
+                Items.Remove(item);
+            else
+                item.DecreaseQuantity(quantity);
+
+            UpdatedAt = DateTime.UtcNow;
+        }
         public void Clear()
         {
             Items.Clear();
@@ -64,4 +88,4 @@ namespace Domain.Models
         }
     }
 }
-
+

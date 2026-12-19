@@ -26,6 +26,9 @@ namespace Application.Features.Products.Commands.UpdateProduct
 
             RuleFor(x => x.CategoryId)
                 .GreaterThan(0);
+
+            RuleFor(x => x.SellerId)
+                .GreaterThan(0).WithMessage("Seller Id must be greater than zero.");
         }
 
         private bool BeMaxTwoDec(decimal value)

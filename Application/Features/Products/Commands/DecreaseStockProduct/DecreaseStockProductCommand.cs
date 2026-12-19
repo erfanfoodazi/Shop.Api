@@ -7,6 +7,6 @@ using MediatR;
 
 namespace Application.Features.Products.Commands.DecreaseStockProduct
 {
-    public record DecreaseStockProductCommand(int productId, int quantity) : IRequest<ProductDto>;
+    public record DecreaseStockProductCommand(int productId, int quantity, int sellerId) : IRequest<ProductDto>;
 }
 
