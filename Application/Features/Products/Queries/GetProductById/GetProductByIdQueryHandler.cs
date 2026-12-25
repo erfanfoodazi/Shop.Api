@@ -18,7 +18,7 @@ namespace Application.Features.Products.Queries.GetProductById
         public async Task<ProductDto> Handle(GetProductByIdQuery query, CancellationToken cancellationToken)
         {
             var product = await _productRepository.GetByIdAsync(query.Id, cancellationToken);
-            if(product is null)
+            if (product is null)
             {
                 throw new KeyNotFoundException($"Product with Id :{query.Id} not found");
             }

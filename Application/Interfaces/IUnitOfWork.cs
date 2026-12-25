@@ -7,6 +7,10 @@ namespace Application.Interfaces
     {
         IProductRepository Products { get; }
         ICategoryRepository Categories { get; }
+        IUserRepository Users { get; }
+        ISellerRepository Sellers { get; }
+        ICartRepository Carts { get; }
+        IOrderRepository Orders { get; }
         Task SaveChangesAsync(CancellationToken cancellationToken = default);
     }
 }

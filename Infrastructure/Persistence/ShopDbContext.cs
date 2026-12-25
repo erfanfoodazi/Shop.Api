@@ -21,7 +21,7 @@ namespace Infrastructure.Persistence
 
         public DbSet<Product> Products => Set<Product>();
         public DbSet<Category> Categories => Set<Category>();
-        public DbSet<ApplicationUser> Users => Set<ApplicationUser>();
+        public new DbSet<User> Users => Set<User>();
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<OrderItem> OrderItems => Set<OrderItem>();
         public DbSet<Cart> Carts => Set<Cart>();

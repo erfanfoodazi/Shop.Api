@@ -15,6 +15,7 @@ namespace Application.Interfaces.Repositories
         public Task ActivateProductAsync(int productId, CancellationToken cancellationToken);
         public Task IncreaseStockProductAsync(int productId, int quantity, CancellationToken cancellationToken);
         public Task DecreaseStockProductAsync(int productId, int quantity, CancellationToken cancellationToken);
+        Task<ICollection<Product>?> GetProductsBySellerIdAsync(int sellerId, CancellationToken cancellationToken);
         public Task<IEnumerable<Product>> SearchAsync(
             string? searchTerm = null,
             int? categoryId = null,

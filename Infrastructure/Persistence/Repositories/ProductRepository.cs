@@ -118,6 +118,13 @@ namespace Infrastructure.Persistence.Repositories
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync(cancellationToken);
-        }
+        } 
+        public async Task<ICollection<Product>?> GetProductsBySellerIdAsync(int sellerId, CancellationToken cancellationToken)
+        {
+            return await _context.Products
+            .AsNoTracking()
+            .Where(p => p.SellerId == sellerId)
+            .ToListAsync();
+        }       
     }
 }

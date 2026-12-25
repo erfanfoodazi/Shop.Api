@@ -86,6 +86,15 @@ namespace Domain.Models
             Items.Clear();
             UpdatedAt = DateTime.UtcNow;
         }
+
+        public void SetCreatedAt(DateTime dateTime)
+        {
+            CreatedAt = dateTime;
+        }
+        public void SetUpdateAt(DateTime time)
+        {
+            UpdatedAt = time;
+        }
     }
 }
 

@@ -22,11 +22,11 @@ namespace Application.Features.Products.Commands.CreateProduct
         {
             var category = await _unitOfWork.Categories.GetByIdAsync(request.CategoryId, cancellationToken);
 
-            if(category is null)
+            if (category is null)
             {
                 throw new KeyNotFoundException($"Category with Id : {request.CategoryId} not found");
             }
-                
+
             var product = new Product(
                 request.Name,
                 request.Price,

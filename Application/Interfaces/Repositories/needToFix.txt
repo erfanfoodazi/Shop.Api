@@ -1,0 +1,63 @@
+Here's your implementation checklist:
+✅ Already Done — No Work Needed
+Entity	Interface	Repository	UnitOfWork
+Product	✅ IProductRepository	✅ ProductRepository	✅
+Category	✅ ICategoryRepository	✅ CategoryRepository	✅
+User	✅ IUserRepository	✅ UserRepository	✅
+⬜ Need to Create
+1. Seller
+Files to create:
+- Application/Interfaces/Repositories/ISellerRepository.cs
+- Infrastructure/Persistence/Repositories/SellerRepository.cs
+Methods:
+- GetByIdAsync(int id)
+- GetByUserIdAsync(int userId) — link seller to auth user
+- GetAllAsync(pageNumber, pageSize)
+- AddAsync(Seller)
+- UpdateAsync(Seller)
+- DeleteAsync(int id)
+- GetProductsBySellerIdAsync(int sellerId) — list products owned by this seller
+Files to update:
+- Application/Interfaces/IUnitOfWork.cs — add ISellerRepository Sellers { get; }
+- Infrastructure/Persistence/UnitOfWork.cs — add Sellers property
+2. Cart
+Files to create:
+- Application/Interfaces/Repositories/ICartRepository.cs
+- Infrastructure/Persistence/Repositories/CartRepository.cs
+Methods:
+- GetByIdAsync(int id)
+- GetByUserIdAsync(int userId) — get active cart for a user
+- AddAsync(Cart)
+- UpdateAsync(Cart) — persists AddItem, RemoveItem, Clear, DecreaseItemQuantity
+- DeleteAsync(int id)
+Files to update:
+- IUnitOfWork.cs — add ICartRepository Carts { get; }
+- UnitOfWork.cs — add Carts property
+No separate CartItemRepository — CartItems are handled inside Cart.
+3. Order
+Files to create:
+- Application/Interfaces/Repositories/IOrderRepository.cs
+- Infrastructure/Persistence/Repositories/OrderRepository.cs
+Methods:
+- GetByIdAsync(int id)
+- GetByUserIdAsync(int userId, pageNumber, pageSize) — user's order history
+- GetAllAsync(pageNumber, pageSize) — admin view of all orders
+- AddAsync(Order)
+- UpdateAsync(Order) — persists Confirm, Ship, Deliver, Cancel
+- DeleteAsync(int id)
+Files to update:
+- IUnitOfWork.cs — add IOrderRepository Orders { get; }
+- UnitOfWork.cs — add Orders property
+No separate OrderItemRepository — OrderItems are handled inside Order.
+🚫 Do Not Create
+Entity	Reason
+CartItem	Child of Cart aggregate — managed through CartRepository
+OrderItem	Child of Order aggregate — managed through OrderRepository
+Suggested Order
+1. Seller — needed for product ownership
+2. Cart — needed for shopping flow
+3. Order — needed for checkout flow
+For each entity, also add feature folders:
+Application/Features/Sellers/{Commands, DTOs, Queries}
+Application/Features/Carts/{Commands, DTOs, Queries}
+Application/Features/Orders/{Commands, DTOs, Queries}
