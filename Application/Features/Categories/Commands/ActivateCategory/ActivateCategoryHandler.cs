@@ -17,14 +17,14 @@ namespace Application.Features.Categories.Commands.ActivateCategory
         }
         public async Task<CategoryDto> Handle(ActivateCategoryCommand command, CancellationToken cancellationToken)
         {
-            await _unitOfWork.Categories.ActivateCategoryAsync(command.categoryId, cancellationToken);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-
             var category = await _unitOfWork.Categories.GetByIdAsync(command.categoryId, cancellationToken);
             if (category is null)
             {
                 throw new KeyNotFoundException($"Category with Id: {command.categoryId} not found.");
             }
+
+            await _unitOfWork.Categories.ActivateCategoryAsync(command.categoryId, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return new CategoryDto(
                 category.Id,

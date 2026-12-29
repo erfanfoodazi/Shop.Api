@@ -18,9 +18,6 @@ namespace Application.Features.Products.Commands.ActivateProduct
         }
         public async Task<ProductDto> Handle(ActivateProductCommand command, CancellationToken cancellationToken)
         {
-            await _unitOfWork.Products.ActivateProductAsync(command.productId, cancellationToken);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-
             var product = await _unitOfWork.Products.GetByIdAsync(command.productId, cancellationToken);
             if (product is null)
             {
@@ -31,6 +28,9 @@ namespace Application.Features.Products.Commands.ActivateProduct
             {
                 throw new ForbiddenException("You are not the owner of this product.");
             }
+
+            await _unitOfWork.Products.ActivateProductAsync(command.productId, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return new ProductDto(
                 product.Id,
