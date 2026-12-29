@@ -16,6 +16,7 @@ public static class DependencyInjection
             configuration.GetSection("Jwt"));
 
         services.AddScoped<IJwtService, JwtService>();
+        services.AddScoped<IUserService, UserService>();
         services.AddScoped<IRefreshTokenRepository,RefreshTokenRepository>();
         // Other Infrastructure registrations
 
